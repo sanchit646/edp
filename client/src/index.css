@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+
+  /* Hyundai Brand Colors */
+  --hyundai-blue: hsl(207, 100%, 22%);
+  --hyundai-light: hsl(207, 82%, 96%);
+  --hyundai-silver: hsl(210, 11%, 96%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+
+  /* Hyundai Brand Colors for Dark Mode */
+  --hyundai-blue: hsl(207, 90%, 54%);
+  --hyundai-light: hsl(207, 20%, 15%);
+  --hyundai-silver: hsl(210, 11%, 8%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-hyundai-blue {
+    color: var(--hyundai-blue);
+  }
+  
+  .bg-hyundai-blue {
+    background-color: var(--hyundai-blue);
+  }
+  
+  .text-hyundai-light {
+    color: var(--hyundai-light);
+  }
+  
+  .bg-hyundai-light {
+    background-color: var(--hyundai-light);
+  }
+  
+  .text-hyundai-silver {
+    color: var(--hyundai-silver);
+  }
+  
+  .bg-hyundai-silver {
+    background-color: var(--hyundai-silver);
+  }
+  
+  .border-hyundai-blue {
+    border-color: var(--hyundai-blue);
+  }
+  
+  .hover\:bg-hyundai-blue:hover {
+    background-color: var(--hyundai-blue);
+  }
+  
+  .focus\:ring-hyundai-blue:focus {
+    --tw-ring-color: var(--hyundai-blue);
+  }
+  
+  .focus\:border-hyundai-blue:focus {
+    border-color: var(--hyundai-blue);
+  }
+}
+
+/* YouTube Player Responsive */
+.youtube-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.youtube-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Smooth transitions for display updates */
+.display-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Animation for live indicator */
+@keyframes pulse-green {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom scrollbar for admin panel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--hyundai-blue));
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(207, 90%, 45%);
+}
+
+/* Responsive text sizing for display */
+@media (max-width: 1024px) {
+  .display-welcome h1 {
+    font-size: 2.5rem;
+  }
+  
+  .display-welcome p {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .display-welcome h1 {
+    font-size: 2rem;
+  }
+  
+  .display-welcome p {
+    font-size: 1.25rem;
+  }
+}
